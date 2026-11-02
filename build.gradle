@@ -11,6 +11,9 @@ repositories {
         name 'terraformersmc Maven'
         url "https://maven.terraformersmc.com"
     }
+    maven {
+        url "https://bmclapi2.bangbang93.com/maven"
+    }
 }
 
 dependencies {

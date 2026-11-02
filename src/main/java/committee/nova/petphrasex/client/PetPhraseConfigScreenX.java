@@ -174,8 +174,8 @@ public class PetPhraseConfigScreenX extends Screen {
     }
 
     private void closeToParent() {
-        if (this.minecraft != null) {
-            this.minecraft.setScreen(this.parent);
+        if (this.minecraft != null && this.minecraft.gui != null) {
+            this.minecraft.gui.setScreen(this.parent);
         }
     }
 }
