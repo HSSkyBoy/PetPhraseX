@@ -53,10 +53,10 @@ public class PetPhraseConfigScreenX extends Screen {
         int y = this.forcedByServer ? 64 : 48;
 
         this.enableClientPhraseButton = this.addRenderableWidget(Button.builder(
-                Component.literal(this.enableClientPhrase ? "客户端口癖：开启" : "客户端口癖：关闭"),
+                this.getToggleText("screen.petphrasex.config.enable_client_phrase", this.enableClientPhrase),
                 button -> {
                     this.enableClientPhrase = !this.enableClientPhrase;
-                    button.setMessage(Component.literal(this.enableClientPhrase ? "客户端口癖：开启" : "客户端口癖：关闭"));
+                    button.setMessage(this.getToggleText("screen.petphrasex.config.enable_client_phrase", this.enableClientPhrase));
                 }
         ).bounds(controlX, y, CONTROL_WIDTH, 20).build());
         y += ROW_HEIGHT;
@@ -134,7 +134,7 @@ public class PetPhraseConfigScreenX extends Screen {
             );
         }
 
-        graphics.text(this.font, Component.literal("客户端口癖"), labelX, y, color, true);
+        graphics.text(this.font, Component.translatable("screen.petphrasex.config.enable_client_phrase"), labelX, y, color, true);
         y += ROW_HEIGHT;
         graphics.text(this.font, Component.translatable("screen.petphrasex.config.ignore_mark"), labelX, y, color, true);
         y += ROW_HEIGHT;
