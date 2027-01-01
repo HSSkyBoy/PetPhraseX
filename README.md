@@ -33,7 +33,7 @@ A lightweight client-side mod that automatically adds customizable "pet phrases"
   若玩家端也安装本模组，当伺服器对其启用强制口癖时，仍可在设定画面中解除伺服器强制并改回使用本地设定。
 
 ## 📦 目前支援的版本 / Supported Versions
-* **Fabric**: `1.21.x` - `26.3`
+* **Fabric**: `1.21.x` - `26.4.1`
 * **NeoForge**: `1.21.x`
 
 ## 🕹️ 指令用法 / Commands

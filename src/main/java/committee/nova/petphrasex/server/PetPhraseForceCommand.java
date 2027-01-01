@@ -2,7 +2,7 @@ package committee.nova.petphrasex.server;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
@@ -14,6 +14,8 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.PermissionProviderCheck;
 import net.minecraft.server.permissions.Permissions;
 
 public final class PetPhraseForceCommand {
@@ -31,12 +33,12 @@ public final class PetPhraseForceCommand {
         LiteralArgumentBuilder<CommandSourceStack> setNode = Commands.literal("set");
         for (ForcedPhraseField field : ForcedPhraseField.values()) {
             setNode.then(Commands.literal(field.commandName())
-                    .then(Commands.argument("value", StringArgumentType.greedyString())
+                    .then(Commands.argument("value", StringArgument.greedyString())
                             .executes(context -> setField(context, field))));
         }
 
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal(name)
-                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_MODERATOR))
+                .requires(new PermissionProviderCheck<>(new PermissionCheck.Require(Permissions.COMMANDS_MODERATOR)))
                 .then(Commands.literal("force")
                         .then(Commands.argument("player", EntityArgument.player())
                                 .then(setNode)
@@ -47,7 +49,7 @@ public final class PetPhraseForceCommand {
 
     private static int setField(CommandContext<CommandSourceStack> context, ForcedPhraseField field) throws CommandSyntaxException {
         ServerPlayer player = EntityArgument.getPlayer(context, "player");
-        String value = StringArgumentType.getString(context, "value");
+        String value = StringArgument.getString(context, "value");
         ForcedPhraseManager.setField(player, field, value);
         context.getSource().sendSuccess(() -> Component.literal("Set " + field.commandName() + " for " + player.getName().getString() + "."), true);
         return Command.SINGLE_SUCCESS;
